@@ -1,0 +1,33 @@
+<div class="container">
+  <h1>Lista de Pokémon</h1>
+
+  <!-- Estado de carga -->
+  <div class="state-message" *ngIf="loading">
+    <p>Cargando Pokémon...</p>
+  </div>
+
+  <!-- Estado de error -->
+  <div class="state-message error" *ngIf="error && !loading">
+    <p>{{ error }}</p>
+    <button (click)="loadPokemons()">Reintentar</button>
+  </div>
+
+  <!-- Lista de Pokémon -->
+  <div class="grid" *ngIf="!loading && !error">
+    <div class="card" *ngFor="let pokemon of pokemons">
+      <img [src]="pokemon.sprites.front_default" [alt]="pokemon.name" />
+      <h2>{{ pokemon.name | titlecase }}</h2>
+      <p><strong>ID:</strong> {{ pokemon.id }}</p>
+      <p><strong>Altura:</strong> {{ pokemon.height / 10 }} m</p>
+      <p><strong>Peso:</strong> {{ pokemon.weight / 10 }} kg</p>
+      <p><strong>Tipos:</strong> {{ getPokemonTypes(pokemon) }}</p>
+      <p><strong>HP:</strong> {{ getPokemonHP(pokemon) }}</p>
+    </div>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination" *ngIf="!loading">
+    <button (click)="previousPage()" [disabled]="offset === 0">Anterior</button>
+    <button (click)="nextPage()">Siguiente</button>
+  </div>
+</div>
